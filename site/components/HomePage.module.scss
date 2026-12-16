@@ -26,6 +26,17 @@
   }
 }
 
+.language {
+  color: var(--gm-color-text);
+  font-size: var(--gm-text-sm);
+  font-weight: 500;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
 // Eyebrows in the body face, whose Thai matches; gui-mellow's mono has none.
 .kicker {
   font-family: var(--gm-font-body);
@@ -110,8 +121,4 @@
   > * {
     min-width: 0;
   }
-}
-
-.command {
-  white-space: nowrap;
 }

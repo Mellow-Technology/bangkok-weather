@@ -18,3 +18,21 @@
   padding: 0;
   list-style: none;
 }
+
+// Commands stay on one line.
+code {
+  white-space: nowrap;
+}
+
+// Thai stacks vowels and tone marks above and below the line, and isn't
+// tracked: give headings room and normal spacing.
+:lang(th) :is(h1, h2, h3) {
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+// The footer's column headings use the mono face, which has no Thai.
+footer:lang(th) {
+  --gm-font-mono: var(--gm-font-body);
+  --gm-tracking-label: 0;
+}
