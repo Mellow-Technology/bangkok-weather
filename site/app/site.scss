@@ -1,0 +1,20 @@
+// Site-wide touches on top of the theme (theme.scss).
+
+:root {
+  scroll-behavior: smooth;
+  // Anchored sections land below the sticky header.
+  scroll-padding-top: calc(var(--gm-header-height) + var(--gm-space-4));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+}
+
+// Zero specificity, so component classes can set their own spacing.
+:where(ul[class], ol[class]) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

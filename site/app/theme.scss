@@ -1,0 +1,90 @@
+// Bangkok Radar's theme, coloured from the radar image itself: the sage grey
+// of its land and the blue of its gulf by day, the gulf at night with a green
+// rain echo after dark. Range rings replace the default grid.
+//
+// Loaded instead of "gui-mellow/styles.scss", merged over gui-mellow's
+// default theme.
+
+@use "gui-mellow/styles/patterns";
+
+$-rings: patterns.svg-url(
+  "<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'>" +
+    "<g fill='none' stroke='black'>" +
+    "<circle cx='120' cy='120' r='40'/><circle cx='120' cy='120' r='80'/><circle cx='120' cy='120' r='119'/>" +
+    "<path d='M0 120H240M120 0V240'/>" +
+    "</g></svg>"
+);
+
+@use "gui-mellow/styles/global" with (
+  $light: (
+    "color-bg": #eef1ee,
+    "color-surface": #fafbfa,
+    "color-surface-hover": #e4e9e5,
+    "color-surface-sunken": rgba(38, 62, 58, 0.07),
+    "color-overlay": rgba(238, 241, 238, 0.88),
+
+    "color-heading": #14233d,
+    "color-text": #2b3a4c,
+    "color-text-muted": #4c5b69,
+    "color-text-subtle": #5a6874,
+    "color-text-faint": #64717b,
+
+    "color-primary": #2f57a0,
+    "color-primary-hover": #244683,
+    "color-on-primary": #ffffff,
+    "color-accent": #0b7034,
+    "color-on-accent": #ffffff,
+    "color-link": #264d96,
+    "color-link-hover": #1a3870,
+    "color-focus": #264d96,
+    "color-selection": rgba(47, 87, 160, 0.22),
+
+    "color-border-subtle": rgba(20, 35, 61, 0.07),
+    "color-border": rgba(20, 35, 61, 0.13),
+    "color-border-strong": rgba(20, 35, 61, 0.24),
+    "color-border-hover": rgba(20, 35, 61, 0.36),
+
+    "shadow-sm": 0 1px 2px rgba(20, 35, 61, 0.08),
+    "shadow-lg": 0 24px 48px -18px rgba(20, 35, 61, 0.35),
+    "pattern-color": rgba(20, 35, 61, 0.07),
+  ),
+  $dark: (
+    "color-bg": #0b1626,
+    "color-surface": #112036,
+    "color-surface-hover": #182a45,
+    "color-surface-sunken": rgba(190, 215, 255, 0.07),
+    "color-overlay": rgba(11, 22, 38, 0.88),
+
+    "color-heading": #f0f5fb,
+    "color-text": #d3deeb,
+    "color-text-muted": #a9b9cc,
+    "color-text-subtle": #94a6bb,
+    "color-text-faint": #8496ab,
+
+    "color-primary": #45d873,
+    "color-primary-hover": #6ee692,
+    "color-on-primary": #06210f,
+    "color-accent": #45d873,
+    "color-on-accent": #06210f,
+    "color-link": #8db8ff,
+    "color-link-hover": #b5d0ff,
+    "color-focus": #8db8ff,
+    "color-selection": rgba(69, 216, 115, 0.26),
+
+    "color-border-subtle": rgba(190, 215, 255, 0.07),
+    "color-border": rgba(190, 215, 255, 0.13),
+    "color-border-strong": rgba(190, 215, 255, 0.22),
+    "color-border-hover": rgba(190, 215, 255, 0.34),
+
+    "shadow-sm": 0 1px 2px rgba(0, 0, 0, 0.4),
+    "shadow-lg": 0 24px 48px -18px rgba(0, 0, 0, 0.7),
+    "pattern-color": rgba(141, 184, 255, 0.08),
+  ),
+  $tokens: (
+    "font-display": (var(--font-display, "Bai Jamjuree"), ui-sans-serif, system-ui, sans-serif),
+    "font-body": (var(--font-body, "IBM Plex Sans Thai"), ui-sans-serif, system-ui, sans-serif),
+    "container": 1080px,
+    "pattern": $-rings,
+    "pattern-size": 240px 240px,
+  )
+);
