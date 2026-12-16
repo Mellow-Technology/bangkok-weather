@@ -3,8 +3,10 @@
 A macOS desktop widget showing the latest Bangkok weather radar image from
 https://weather.bangkok.go.th/Radar/ (BMA Drainage and Sewerage Department).
 
-Build with `./build.sh` (needs Xcode or its command line tools, macOS 14+), then move
-`build/Bangkok Radar.app` to `/Applications` and open it.
+[Download the latest release](https://github.com/Mellow-Technology/bangkok-weather/releases/latest)
+(macOS 14+), or build it with `./build.sh` (needs Xcode or its command line tools). Move
+`Bangkok Radar.app` to `/Applications` and open it. Downloaded copies aren't notarized, so the first
+time, approve it under System Settings → Privacy & Security → Open Anyway.
 
 - Refreshes every 5 minutes and on wake; retries every minute after a failure.
 - Drag to move, drag an edge to resize.

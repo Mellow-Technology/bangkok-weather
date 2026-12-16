@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Button } from "gui-mellow/Button";
+import { Card } from "gui-mellow/Card";
 import { Credit } from "gui-mellow/Credit";
 import { Feature, FeatureGrid } from "gui-mellow/FeatureGrid";
 import { Hero } from "gui-mellow/Hero";
@@ -16,6 +17,9 @@ import styles from "./HomePage.module.scss";
 import widget from "./widget.jpg";
 
 const REPO = "https://github.com/Mellow-Technology/bangkok-weather";
+const RELEASES = `${REPO}/releases`;
+// The file name carries no version, so this always fetches the newest.
+const DOWNLOAD = `${RELEASES}/latest/download/Bangkok-Radar-macos.zip`;
 const RADAR = "https://weather.bangkok.go.th/Radar/";
 
 // The radar image's own colours, weakest echo first, matching `colours.scale`.
@@ -116,15 +120,28 @@ export function HomePage({ content }: { content: Content }) {
         <Section id="get-started" size="wide" title={start.title} description={start.description}>
           <div className={styles.split}>
             <Steps steps={start.steps} />
-            <Terminal
-              label={start.terminal}
-              lines={[
-                "git clone https://github.com/Mellow-Technology/bangkok-weather",
-                "cd bangkok-weather",
-                "./build.sh",
-                "open build",
-              ]}
-            />
+            <div className={styles.download}>
+              <Card
+                icon={<Logo size={40} />}
+                title={start.download.title}
+                footer={<a href={RELEASES}>{start.download.releases}</a>}
+              >
+                <p>{start.download.body}</p>
+                <div className={styles.downloadAction}>
+                  <Button href={DOWNLOAD}>{start.download.button}</Button>
+                </div>
+              </Card>
+              <p className={styles.fromSource}>{start.source}</p>
+              <Terminal
+                label={start.terminal}
+                lines={[
+                  "git clone https://github.com/Mellow-Technology/bangkok-weather",
+                  "cd bangkok-weather",
+                  "./build.sh",
+                  "open build",
+                ]}
+              />
+            </div>
           </div>
         </Section>
       </main>

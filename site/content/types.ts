@@ -30,7 +30,14 @@ export interface Content {
     /** From the weakest echo to the strongest. */
     scale: { name: string; rain: string; dbz: string }[];
   };
-  start: { title: string; description: ReactNode; steps: Item[]; terminal: string };
+  start: {
+    title: string;
+    description: string;
+    steps: Item[];
+    download: { title: string; body: string; button: string; releases: string };
+    source: ReactNode;
+    terminal: string;
+  };
   footer: {
     project: string;
     source: string;

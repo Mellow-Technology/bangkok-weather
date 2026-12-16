@@ -53,19 +53,25 @@ export const en: Content = {
   },
   start: {
     title: "Get started",
-    description: (
-      <>
-        You&apos;ll need macOS 14 or later and Apple&apos;s free command line tools. If you don&apos;t have them, run{" "}
-        <code>xcode-select --install</code> first.
-      </>
-    ),
+    description: "Bangkok Radar is free for Macs with macOS 14 or later, Apple silicon or Intel.",
     steps: [
-      { title: "Build it", body: "Run these commands in Terminal. It takes less than a minute." },
       {
-        title: "Move it to Applications",
+        title: "Download and install",
         body: (
           <>
-            Drag <strong>Bangkok Radar</strong> from the <code>build</code> folder into Applications, then open it.
+            Unzip <code>Bangkok-Radar-macos.zip</code> and drag <strong>Bangkok Radar</strong> into your Applications
+            folder.
+          </>
+        ),
+      },
+      {
+        title: "Open it the first time",
+        body: (
+          <>
+            Bangkok Radar isn&apos;t notarized by Apple yet, so the first time you open it macOS says it can&apos;t check
+            it for malware. Click <strong>Done</strong>, then go to{" "}
+            <strong>System Settings → Privacy &amp; Security</strong>, scroll down and click{" "}
+            <strong>Open Anyway</strong> beside Bangkok Radar. You only need to do this once.
           </>
         ),
       },
@@ -78,6 +84,17 @@ export const en: Content = {
         ),
       },
     ],
+    download: {
+      title: "Bangkok Radar for Mac",
+      body: "The newest version, ready to drag into Applications.",
+      button: "Download for Mac",
+      releases: "Release notes and older versions",
+    },
+    source: (
+      <>
+        Rather build it yourself? With Apple&apos;s command line tools installed (<code>xcode-select --install</code>):
+      </>
+    ),
     terminal: "Terminal",
   },
   footer: {

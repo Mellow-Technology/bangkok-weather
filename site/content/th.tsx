@@ -54,19 +54,25 @@ export const th: Content = {
   },
   start: {
     title: "เริ่มใช้งาน",
-    description: (
-      <>
-        ต้องใช้ macOS 14 ขึ้นไป และ Command Line Tools ของ Apple ซึ่งใช้ได้ฟรี ถ้ายังไม่มี ให้รัน{" "}
-        <code>xcode-select --install</code> ก่อน
-      </>
-    ),
+    description: "Bangkok Radar ใช้ได้ฟรีบน Mac ที่ใช้ macOS 14 ขึ้นไป ทั้งรุ่นชิป Apple และ Intel",
     steps: [
-      { title: "สร้างแอป", body: "รันคำสั่งเหล่านี้ใน Terminal ใช้เวลาไม่ถึงหนึ่งนาที" },
       {
-        title: "ย้ายไปที่ Applications",
+        title: "ดาวน์โหลดและติดตั้ง",
         body: (
           <>
-            ลาก <strong>Bangkok Radar</strong> จากโฟลเดอร์ <code>build</code> ไปไว้ใน Applications แล้วเปิดแอป
+            แตกไฟล์ <code>Bangkok-Radar-macos.zip</code> แล้วลาก <strong>Bangkok Radar</strong> ไปไว้ในโฟลเดอร์แอปพลิเคชัน
+          </>
+        ),
+      },
+      // Button and pane names are macOS's own Thai ones.
+      {
+        title: "เปิดครั้งแรก",
+        body: (
+          <>
+            Bangkok Radar ยังไม่ได้ผ่านการรับรองจาก Apple (notarization) ครั้งแรกที่เปิด macOS
+            จึงแจ้งว่าตรวจสอบมัลแวร์ไม่ได้ ให้คลิก <strong>เสร็จสิ้น</strong> แล้วไปที่{" "}
+            <strong>การตั้งค่าระบบ → ความเป็นส่วนตัวและความปลอดภัย</strong> เลื่อนลงแล้วคลิก{" "}
+            <strong>ยืนยันจะเปิด</strong> ข้าง Bangkok Radar ทำแค่ครั้งเดียวเท่านั้น
           </>
         ),
       },
@@ -79,6 +85,18 @@ export const th: Content = {
         ),
       },
     ],
+    download: {
+      title: "Bangkok Radar สำหรับ Mac",
+      body: "เวอร์ชันล่าสุด พร้อมลากไปไว้ในแอปพลิเคชัน",
+      button: "ดาวน์โหลดสำหรับ Mac",
+      releases: "รายละเอียดเวอร์ชันและเวอร์ชันก่อนหน้า",
+    },
+    source: (
+      <>
+        อยากสร้างแอปเองก็ได้ เมื่อติดตั้ง Command Line Tools ของ Apple แล้ว (<code>xcode-select --install</code>)
+        ให้รันคำสั่งเหล่านี้
+      </>
+    ),
     terminal: "Terminal",
   },
   footer: {
